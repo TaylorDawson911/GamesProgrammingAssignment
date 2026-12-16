@@ -24,8 +24,13 @@ int main()
         {
             if (event->is<sf::Event::Closed>())
                 window->close();
+
+            // pause on focus lost
+            if (event->is<sf::Event::FocusLost>())
+                game.PauseGame();
         }
 
+       
         // Frame rendering cycle
         window->clear();
         game.update(deltaTime);

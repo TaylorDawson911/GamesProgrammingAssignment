@@ -61,6 +61,7 @@ public:
     void update(float deltaTime); //run every frame to update game
     void draw();                  //render updated game state
     void resetGame();             //reset entire game to its initial state configurations
+    void PauseGame();             //pause game
 
     // Return pointer to game window
     sf::RenderWindow* getWindow();

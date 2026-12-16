@@ -21,6 +21,12 @@ GameManager::GameManager(int windowWidth, int windowHeight):
     canFire = true;
     pauseKeyPressed = false;
 
+	// turn this sound down a bit so it doesnt hurt my ears XD
+	explosionSound.setVolume(3.f);
+	explosionLongSound.setVolume(3.f);
+	explosionLowSound.setVolume(3.f);
+	fireSound.setVolume(3.f);
+
     // Initialize Tower Defense Line
     currentLineWidth = maxLineWidth;
     towerLine.setSize({ currentLineWidth, 6.f });
@@ -65,6 +71,12 @@ void GameManager::resetGame()
     gameState = 1;
 }
 
+void GameManager::PauseGame()
+{
+    if (gameState == 1) gameState = 2;
+
+}
+
 //Spawn normal enemy and add to normal enemy vector container
 void GameManager::spawnNormalEnemy() 
 {
@@ -93,9 +105,13 @@ void GameManager::firePlayerBullet()
     fireSound.play();
 }
 
-//Update game
+// Update game
 void GameManager::update(float deltaTime) 
 {
+    if (!window->hasFocus())
+    {
+        return;
+    }
     // Pause state toggle ('P' key)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::P)) 
     {
@@ -150,7 +166,10 @@ void GameManager::update(float deltaTime)
         for (int i = 0; i < fastEnemies.size(); ++i) fastEnemies[i]->update(deltaTime);
         for (int i = 0; i < tankEnemies.size(); ++i) tankEnemies[i]->update(deltaTime);
         for (int i = 0; i < bullets.size(); ++i) bullets[i]->update(deltaTime);
+        // print test
+        //std::cout << "Bullets: " << bullets.size() << std::endl;
 
+        
         // Check for collisions between bullets & normal enemies
         int i1 = 0;
         while (i1 < bullets.size())
