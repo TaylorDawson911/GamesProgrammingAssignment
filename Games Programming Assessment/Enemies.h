@@ -1,21 +1,12 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-// Standard enemy type with standard health and speed
-class NormalEnemy 
-{
+
+#include "enemySuperClass.h"
+
+class NormalEnemy : public Enemy {
 public:
-    sf::Sprite sprite;
-    sf::Texture texture;
-    float speed;
-    int health;
-
-    // Reserved array used to analyze memory allocations and test memory leaks
-    int memoryTestingArray[400000];
-
     NormalEnemy(float x, float y);
-    void update(float deltaTime);
-    void takeDamage();
 };
 
 // Fast-moving enemy type with standard health
